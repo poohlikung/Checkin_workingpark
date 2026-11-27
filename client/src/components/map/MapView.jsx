@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
 const MapView = () => {
-  return (
-    <div>MapView</div>
-  )
-}
+  return <div className="flex-1">MapView</div>;
+};
 
-export default MapView
+export default MapView;
