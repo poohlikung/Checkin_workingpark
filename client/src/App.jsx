@@ -1,10 +1,20 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import PersonList from "./components/people/PersonList";
 import Header from "./components/layout/Header";
 import LocationList from "./components/locations/LocationList";
 import MapView from "./components/map/MapView";
-
+import axios from "axios";
 const App = () => {
+  // JS
+
+const [userData,setUserData] = useState()
+
+  useEffect(() => {
+    // console.log("hello world")
+    fetchAll();
+  }, []);
+  
+
   return (
     <div className="flex h-screen bg-gray-100">
       <PersonList />
