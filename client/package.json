@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "server": "json-server db.json"
+    "server": "json-server --watch db.json"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -16,7 +16,8 @@
     "json-server": "^1.0.0-beta.15",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
