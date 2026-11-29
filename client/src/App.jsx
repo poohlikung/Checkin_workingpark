@@ -9,10 +9,10 @@ const App = () => {
 
 const [userData,setUserData] = useState()
 
-  useEffect(() => {
-    // console.log("hello world")
-    fetchAll();
-  }, []);
+  // useEffect(() => {
+  //   // console.log("hello world")
+  //   fetchAll();
+  // }, []);
   
 
   return (

@@ -1,9 +1,15 @@
-import React from 'react'
+import React, { useEffect } from "react";
+import useDutyStore from "../../store/useDutyStore";
 
 const PersonList = () => {
-  return (
-    <div className='w-80 bg-white overflow-y-auto'>PersonList</div>
-  )
-}
+  const kaikar = useDutyStore((state)=>state.jukkru);
+  const person = useDutyStore((state)=>state.kaika);
+  
+  useEffect(()=>console.log(kaikar()),[])
+  useEffect(()=>console.log(person),[])
+  
 
-export default PersonList
+  return <div className="w-80 bg-white overflow-y-auto">PersonList</div>;
+};
+
+export default PersonList;
