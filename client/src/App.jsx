@@ -4,16 +4,14 @@ import Header from "./components/layout/Header";
 import LocationList from "./components/locations/LocationList";
 import MapView from "./components/map/MapView";
 import axios from "axios";
+import useDutyStore from "./store/useDutyStore";
 const App = () => {
   // JS
-
-const [userData,setUserData] = useState()
-
-  // useEffect(() => {
-  //   // console.log("hello world")
-  //   fetchAll();
-  // }, []);
-  
+  const fetchAll = useDutyStore((state) => state.fetchAll);
+  useEffect(() => {
+    // console.log("hello world")
+    fetchAll();
+  }, []);
 
   return (
     <div className="flex h-screen bg-gray-100">
