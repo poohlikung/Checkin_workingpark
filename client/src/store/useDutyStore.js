@@ -1,4 +1,3 @@
-
 // library global state
 import { create } from "zustand";
 // api axios before
@@ -10,15 +9,17 @@ const dutyStore = (set) => ({
   location: [],
   assignments: [],
   selectedLocationId: null,
-// ฟังก์ชั่นที่เราทำไว้ เป็นการดึงทุกคนเข้ามาใส่ไว้ในตัวแปรที่เราสร้างไว้ก่อนหฟน้า พร้อมส่ง
-// personnel path ไปหา api.js เพื่อให้ axios ไปหามาให้
+  // ฟังก์ชั่นที่เราทำไว้ เป็นการดึงทุกคนเข้ามาใส่ไว้ในตัวแปรที่เราสร้างไว้ก่อนหฟน้า พร้อมส่ง
+  // personnel path ไปหา api.js เพื่อให้ axios ไปหามาให้
   fetchAll: async () => {
     try {
       const personnel = await api.get("/personnel");
-    // set ตัวแปรที่เราสร้า่งมให้ = personnel from axios
+      const locations = await api.get("/locations");
+      // set ตัวแปรที่เราสร้า่งมให้ = personnel from axios
       set({
-        personnel:personnel
-      })
+        personnel: personnel,
+        location:locations,
+      });
     } catch (error) {
       console.log(error);
     }

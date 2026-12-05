@@ -7,6 +7,8 @@ import axios from "axios";
 import useDutyStore from "./store/useDutyStore";
 const App = () => {
   // JS
+  const [adding, setAdding] = useState(false);
+
   const fetchAll = useDutyStore((state) => state.fetchAll);
   useEffect(() => {
     // console.log("hello world")
@@ -18,7 +20,7 @@ const App = () => {
       <PersonList />
 
       <div className="flex flex-col flex-1">
-        <Header />
+        <Header adding={adding} setAdding={setAdding} />
         <div className="flex flex-1 overflow-hidden">
           <MapView />
           <LocationList />
