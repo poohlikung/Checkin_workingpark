@@ -15,6 +15,11 @@ const App = () => {
     fetchAll();
   }, []);
 
+  const onPick = (lat, lng) => {
+    // fn body
+    console.log(lat, lng);
+  };
+
   return (
     <div className="flex h-screen bg-gray-100">
       <PersonList />
@@ -22,7 +27,7 @@ const App = () => {
       <div className="flex flex-col flex-1">
         <Header adding={adding} setAdding={setAdding} />
         <div className="flex flex-1 overflow-hidden">
-          <MapView adding={adding} />
+          <MapView onPick={onPick} adding={adding} />
           <LocationList />
         </div>
       </div>
