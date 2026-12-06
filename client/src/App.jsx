@@ -5,10 +5,11 @@ import LocationList from "./components/locations/LocationList";
 import MapView from "./components/map/MapView";
 import axios from "axios";
 import useDutyStore from "./store/useDutyStore";
+import AddLocation from "./components/locations/AddLocation";
 const App = () => {
   // JS
   const [adding, setAdding] = useState(false);
-
+  const [pending, setPending] = useState(null);
   const fetchAll = useDutyStore((state) => state.fetchAll);
   useEffect(() => {
     // console.log("hello world")
@@ -17,7 +18,7 @@ const App = () => {
 
   const onPick = (lat, lng) => {
     // fn body
-    console.log(lat, lng);
+    setPending({ lat, lng });
   };
 
   return (
@@ -31,6 +32,15 @@ const App = () => {
           <LocationList />
         </div>
       </div>
+      {pending && (
+        <AddLocation
+          lat={pending.lat}
+          lng={pending.lng}
+          adding={adding}
+          setAdding={setAdding}
+          setPending={setPending}
+        />
+      )}
     </div>
   );
 };

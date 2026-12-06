@@ -93,6 +93,27 @@
       "lat": 14.908148551327852,
       "lng": 101.0732102394104,
       "maxCapacity": 5
+    },
+    {
+      "name": "kuy",
+      "lat": 15.37954307526449,
+      "lng": 99.88769531250001,
+      "maxCapacity": 5,
+      "id": "giAcrfX61ws"
+    },
+    {
+      "name": "Hello",
+      "lat": 15.368949896534705,
+      "lng": 100.37109375,
+      "maxCapacity": 5,
+      "id": "2Qvknzi6sJY"
+    },
+    {
+      "name": "จุดที่ 3",
+      "lat": 13.728712877085783,
+      "lng": 100.57708740234376,
+      "maxCapacity": 5,
+      "id": "PMLt1CJwbbE"
     }
   ],
   "locationPersonnel": [
@@ -116,5 +137,6 @@
       "personId": "2",
       "locationId": "8140"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

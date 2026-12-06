@@ -1,14 +1,18 @@
 import React from "react";
 import {
+  CircleMarker,
   LayersControl,
   MapContainer,
   Marker,
+  Popup,
   TileLayer,
+  Tooltip,
   useMap,
   useMapEvents,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import Layers from "./Layers";
+import useDutyStore from "../../store/useDutyStore";
 const ClickToAdd = ({ onPick, adding }) => {
   // fnbody
   const map = useMapEvents({
@@ -20,6 +24,7 @@ const ClickToAdd = ({ onPick, adding }) => {
   return;
 };
 const MapView = ({ onPick, adding }) => {
+  const location = useDutyStore((s) => s.location);
   const center = [13, 100];
   console.log(adding);
   return (
@@ -32,6 +37,21 @@ const MapView = ({ onPick, adding }) => {
       >
         <Layers />
         <ClickToAdd onPick={onPick} adding={adding} />
+        {
+          location.map((item)=>{
+            return <Marker key={item.id} position={[item.lat,item.lng]}>
+           <Popup>
+            <div className="font-semibold text-gray-700">
+              {item.name}
+              <div className="font-semibold text-gray-700">{item.lat}, {item.lng}</div>
+            </div>
+           </Popup>
+           <Tooltip direction="center">
+            {item.name}
+           </Tooltip>
+            </Marker>
+          })
+        }
       </MapContainer>
     </div>
   );
