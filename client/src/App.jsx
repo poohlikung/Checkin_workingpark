@@ -22,7 +22,7 @@ const App = () => {
       <div className="flex flex-col flex-1">
         <Header adding={adding} setAdding={setAdding} />
         <div className="flex flex-1 overflow-hidden">
-          <MapView />
+          <MapView adding={adding} />
           <LocationList />
         </div>
       </div>
