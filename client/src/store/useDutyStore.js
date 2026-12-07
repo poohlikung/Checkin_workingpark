@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { api } from "../lib/api";
 
 // object ที่มารองรับไว้
-const dutyStore = (set,get) => ({
+const dutyStore = (set, get) => ({
   personnel: [],
   location: [],
   assignments: [],
@@ -15,10 +15,12 @@ const dutyStore = (set,get) => ({
     try {
       const personnel = await api.get("/personnel");
       const locations = await api.get("/locations");
+      const assignments = await api.get("/locationPersonnel");
       // set ตัวแปรที่เราสร้า่งมให้ = personnel from axios
       set({
         personnel: personnel,
         location: locations,
+        assignments:assignments,
       });
     } catch (error) {
       console.log(error);
@@ -33,9 +35,21 @@ const dutyStore = (set,get) => ({
         lng,
         maxCapacity: 5,
       });
-      await get().fetchAll()
+      await get().fetchAll();
     } catch (error) {
       console.log("error_location:", error);
+    }
+  },
+  assignPerson: async (personId, locationId) => {
+    // fn body
+    try {
+      console.log(personId, locationId);
+      const res = await api.post("/locationPersonnel", {
+        personId,
+        locationId,
+      });
+    } catch (error) {
+      console.log(error);
     }
   },
 
